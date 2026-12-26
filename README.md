@@ -30,9 +30,13 @@ theorem EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime (p : ℕ) (hp :
 ## References
 
 - A. A. Drisko (1998), *Proof of the Alon–Tarsi conjecture for $n = 2^r p$*, Electron. J. Combin. 5, R28.
-- P. Zappa (1997), *The Cayley determinant of the determinant tensor and the Alon–Tarsi conjecture*, Adv. in Appl. Math. 19, 31–44.
-- D. S. Stones, I. M. Wanless (2012), *How not to prove the Alon–Tarsi conjecture*, Nagoya Math. J. 205, 1–24.
+- P. Zappa (1997), *The Cayley determinant of the determinant tensor and the Alon–Tarsi conjecture*, [Adv. in Appl. Math. 19, 31–44](https://doi.org/10.1006/aama.1996.0522).
+- D. S. Stones, I. M. Wanless (2012), *How not to prove the Alon–Tarsi conjecture*, [Nagoya Math. J. 205, 1–24](https://doi.org/10.1215/00277630-1543769).
 
 ## Author
 
 洪浩淼 (Hong Haomiao)
+
+## Proof development
+
+Hong Haomiao (洪浩淼) directed the project and maintains this repository. Gemini Neon generated and debugged the Lean proofs. Agents checked the target statements and ran the verification workflow.

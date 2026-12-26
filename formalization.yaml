@@ -25,17 +25,17 @@ sources:
     type: "paper"
     relationship: formalizes
     author_endorsement: not-contacted
-    note: "Electron. J. Combin. 5 (1998), R28; proves Zappa's constant-diagonal extension for prime orders."
+    note: "Electron. J. Combin. 5 (1998), R28; The proof here uses only the valid prime-order constant-diagonal result. The broader claim in the paper title is outside the scope of this project."
   - title: "The Cayley determinant of the determinant tensor and the Alon–Tarsi conjecture"
     authors: ["Paolo Zappa"]
-    location: "https://doi.org/10.1006/aama.1997.0541"
+    location: "https://doi.org/10.1006/aama.1996.0522"
     type: "paper"
     relationship: background
     author_endorsement: not-contacted
     note: "Adv. in Appl. Math. 19 (1997), 31–44; introduces the constant-diagonal extension."
   - title: "How not to prove the Alon–Tarsi conjecture"
     authors: ["Douglas S. Stones", "Ian M. Wanless"]
-    location: "https://doi.org/10.1215/00277630-1548491"
+    location: "https://doi.org/10.1215/00277630-1543769"
     type: "paper"
     relationship: background
     author_endorsement: not-contacted
@@ -46,7 +46,10 @@ sources:
     relationship: adapts
     note: "Reference Formal Conjectures statement; Challenge.lean mirrors LatinSquare, rowPerm, colPerm, sign, and alon_tarsi.variants.const_diag_prime verbatim."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/EvenOddLatinSquares.lean"
+    relationship: adapts
+    note: "Source of the Lean statement and its terminology. The proof is external to Formal Conjectures."
 
 status:
   scope: >-
@@ -64,8 +67,8 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["AI-assisted Lean 4 formalization"]
-      framework: "AI-assisted Lean 4 proof development and Lean 4.36.0 Palomar packaging"
+      models: ["Gemini Neon"]
+      framework: "Agent workflow for Lean 4 proof generation, debugging and verification"
       tool_setup: "Lean 4.36.0 build, Comparator check, and axiom audit."
       cost:
         wall_time: "not tracked"
@@ -73,7 +76,7 @@ automation:
         hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
       prompting_notes: "Formalize EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime in Lean 4.36.0 and verify via Comparator."
   spend_usd: "not tracked"
-  notes: "洪浩淼 (Hong Haomiao) (GitHub: dumbjack) selected the problem, verified statement alignment against Formal Conjectures, supervised the workflow, and packaged/maintains the repository. The proof was developed with AI assistance and verified by the Lean 4.36.0 kernel and Comparator; no independent human mathematical review is claimed."
+  notes: "Hong Haomiao (洪浩淼, @dumbjack) directed the project, organized the agent workflow, provided computing resources and maintains the repository. Gemini Neon generated and debugged the Lean proofs. Agents compared the statements with Formal Conjectures and ran the Lean checks. No independent human mathematical review is claimed."
 
 fidelity:
   divergences: "None; Challenge.lean mirrors LatinSquare, EvenOddLatinSquares.rowPerm, EvenOddLatinSquares.colPerm, EvenOddLatinSquares.sign, and EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime verbatim from google-deepmind/formal-conjectures."
