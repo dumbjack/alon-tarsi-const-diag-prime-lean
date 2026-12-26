@@ -1,0 +1,94 @@
+version: "v0.4"
+
+project:
+  name: "Zappa's Extension of the Alon–Tarsi Conjecture for Prime Orders (Drisko 1998)"
+  description: >-
+    Unconditional Lean 4.36.0 formalization proving Zappa's extension of the
+    Alon–Tarsi conjecture for all prime orders
+    (EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime): for every prime p,
+    the number of even Latin squares of order p with constant main diagonal differs
+    from the number of odd Latin squares of order p with constant main diagonal.
+    Matches FormalConjectures/Other/EvenOddLatinSquares.lean in
+    google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05A05", "20B30"]
+
+sources:
+  - title: "Proof of the Alon–Tarsi conjecture for n = 2^r p"
+    authors: ["Arthur A. Drisko"]
+    location: "https://doi.org/10.37236/1366"
+    type: "paper"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: "Electron. J. Combin. 5 (1998), R28; proves Zappa's constant-diagonal extension for prime orders."
+  - title: "The Cayley determinant of the determinant tensor and the Alon–Tarsi conjecture"
+    authors: ["Paolo Zappa"]
+    location: "https://doi.org/10.1006/aama.1997.0541"
+    type: "paper"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Adv. in Appl. Math. 19 (1997), 31–44; introduces the constant-diagonal extension."
+  - title: "How not to prove the Alon–Tarsi conjecture"
+    authors: ["Douglas S. Stones", "Ian M. Wanless"]
+    location: "https://doi.org/10.1215/00277630-1548491"
+    type: "paper"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Nagoya Math. J. 205 (2012), 1–24; confirms the prime-order constant-diagonal result from Drisko (1998), p. 7."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/Other/EvenOddLatinSquares.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/EvenOddLatinSquares.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors LatinSquare, rowPerm, colPerm, sign, and alon_tarsi.variants.const_diag_prime verbatim."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proves EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime
+    for all primes p: directly verifies p = 2 (both constant-diagonal Latin squares
+    are even), and for odd primes p reduces via symbol-swap bijection to unipotent
+    Latin squares (diagonal 0), acts by simultaneous cyclic shift ZMod p (which
+    preserves sign), applies the p-group fixed-point congruence to identify fixed
+    points with the (p - 1)! circulant unipotent squares L_f(i, j) = f(j - i) all
+    sharing the constant sign of i ↦ -i, and concludes via p ∤ (p - 1)!.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["AI-assisted Lean 4 formalization"]
+      framework: "AI-assisted Lean 4 proof development and Lean 4.36.0 Palomar packaging"
+      tool_setup: "Lean 4.36.0 build, Comparator check, and axiom audit."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
+      prompting_notes: "Formalize EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime in Lean 4.36.0 and verify via Comparator."
+  spend_usd: "not tracked"
+  notes: "洪浩淼 (Hong Haomiao) (GitHub: dumbjack) selected the problem, verified statement alignment against Formal Conjectures, supervised the workflow, and packaged/maintains the repository. The proof was developed with AI assistance and verified by the Lean 4.36.0 kernel and Comparator; no independent human mathematical review is claimed."
+
+fidelity:
+  divergences: "None; Challenge.lean mirrors LatinSquare, EvenOddLatinSquares.rowPerm, EvenOddLatinSquares.colPerm, EvenOddLatinSquares.sign, and EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime verbatim from google-deepmind/formal-conjectures."
+
+review:
+  status: "Machine-checked; no independent human mathematical review claimed"
+  reviewers: []
+  notes: "Built cleanly on Lean 4.36.0 with module headers on all Lean source files, zero sorry and zero warnings in Solution, 100% pp.all match with Challenge, and only the three standard Lean axioms."
+
+alignment:
+  namespace: EvenOddLatinSquares
+  statements:
+    - source: "Formal Conjectures EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime"
+      lean: "EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime"
+      module: "Solution"
+      status: "complete"
+
+acknowledgements: "Arthur A. Drisko, Paolo Zappa, Douglas S. Stones, Ian M. Wanless, Formal Conjectures authors, Lean and Mathlib contributors."
